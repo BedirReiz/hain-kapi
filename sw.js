@@ -1,0 +1,4 @@
+const C='hk-1hcogb1',F=['./','main.js','levels.js','c-X2IB5MF6.js','solutions.js','c-MYK5HJPE.js','style.css','manifest.webmanifest','icon-180.png'],W=["https://cdn.jsdelivr.net/npm/@fontsource/jersey-15@5.3.1/files/jersey-15-latin-400-normal.woff2","https://cdn.jsdelivr.net/npm/@fontsource/jersey-15@5.3.1/files/jersey-15-latin-ext-400-normal.woff2"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F).then(()=>Promise.all(W.map(u=>c.add(u).catch(()=>0))))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hk-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith((e.request.mode==='navigate'?caches.match('./'):caches.match(e.request)).then(r=>r||fetch(e.request)))});
